@@ -20,7 +20,7 @@
 
 | 주제 | 설명 |
 |------|------|
-| [Firebase Functions와 Slack Webhook 알림 시스템 구축](./Firebase-Functions와-Slack-Webhook-알림-시스템-구축) | 실시간 에러 대응 시스템 설계 과정 |
+| [Firebase Functions와 Slack Webhook 알림 시스템 구축](./Firebase-Functions와-Slack-Webhook을-활용한-에러-알림-시스템-구축) | 실시간 에러 대응 시스템 설계 과정 
 | [SEO 대응을 위한 vite-plugin-ssr 도입 배경](./SEO-대응을-위한-vite-plugin-ssr-도입-배경) | CSR의 한계를 극복하고 검색엔진 최적화를 위한 접근 |
 | [Vercel 배포 환경에서 SSR 404 오류 해결 과정](./Vercel-SSR-404-오류-해결-과정) | vite-plugin-ssr 적용 후 실제 배포 이슈와 해결 과정 |
 | [모노레포와 Yarn Workspaces를 선택한 이유](./모노레포와-Yarn-Workspaces를-선택한-이유) | 구조 확장성과 코드 재사용성을 고려한 의사결정 |
