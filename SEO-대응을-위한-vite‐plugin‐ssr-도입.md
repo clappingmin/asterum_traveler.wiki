@@ -9,7 +9,7 @@
  
 따라서 검색 엔진 최적화(SEO) 대응을 위해 SSR(Server Side Rendering) 방식의 도입이 필요했고, 이를 위해 선택한 도구가 vite-plugin-ssr 이었다.
 
-## 목표
+## 1차 개선 목표
 기존의 ```index.html```에서 고정된 meta 태그가 아닌 페이지별로 다르게 메타 태그를 적용하여 SEO 최적화를 한다.
 
 ### 1차 선택 방안: react-helmet-async
@@ -30,4 +30,36 @@ import { Helmet } from 'react-helmet-async';
 
 이러한 한계로 인해 정적 HTML 수준에서 메타태그가 삽입되는 SSR 구조가 필요하다는 판단에 도달했다.
 
+---
+
 ### 2차 선택 방안: vite-plugin-ssr
+```vite-plugin-ssr```은 Vite에 최적화되어 있으며, 기존 SPA 구조에서도 SSR 기능을 도입할 수 있도록 도와주는 라이브러리이다. 1차 구현 목표인 페이지별로 다른 메타 태그 제공과 js를 실행하지 않는 크롤러가 태그를 수집할 수 있게 할 수 있다.
+우선 페이지별로 다르게 메타 데이터를 json으로 작성하고 이를 ```default.server.ts```에서 불러와서 직접 html을 구성하고 이를 escapeInject로 페이지마다 이 html을 서버에서 받아와서 나머지는 클라이언트에서 렌더링 하는 방식을 사용했다.
+
+```ts
+const title = page === "" ? metaJson["base"].title : metaJson[page].title;
+
+...
+
+return escapeInject`<!DOCTYPE html>
+        <html lang="ko">
+      <head>
+        <link rel="icon" type="image/svg+xml" href="/logo_icon.svg" />
+        <meta name="viewport" content="width=1920" />
+        <meta charset="UTF-8">
+
+        <!-- 기본 -->
+        <title>${title}</title>
+...
+```
+위의 방식으로 LightHouse SEO 100점, SNS 공유시 설정한 제목, 이미지 반영을 확인했다. 1차 목표인 SEO 최적화는 달성했다.
+하지만 위의 방식의 도입으로
+- 클라이언트 전환이 hydrate가 아닌 createRoot로 구성되어 있어, SPA의 부드러운 라우팅 경험이 사라짐
+- 다이나믹 라우터 (report/image/:reportId)에서 최적화된 메타 데이터 적용 안됨
+과 같은 문제를 확인할 수 있다.
+
+1차 목표인 SEO 최적화를 위해 ```vite-plugin-ssr```을 사용했으나 빠른 수정을 위해 ```_default.client.ts```에서는 createRoot로 SPA 방식으로 SSR로 변경하지 않았다.
+결과적으로 현재 프로젝트는 초기 진입은 SSR처럼 동작하지만, 이후 라우팅은 CSR 방식이 적용되지 않아 SSR과 SPA의 장점을 모두 온전히 살리지 못하는 구조가 되었다.
+
+
+## 2차 개선 목표: 동적 라우팅 메타 대응 + CSR Hydrate 전환
