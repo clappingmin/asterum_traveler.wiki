@@ -62,4 +62,4 @@ return escapeInject`<!DOCTYPE html>
 결과적으로 현재 프로젝트는 초기 진입은 SSR처럼 동작하지만, 이후 라우팅은 CSR 방식이 적용되지 않아 SSR과 SPA의 장점을 모두 온전히 살리지 못하는 구조가 되었다.
 
 
-## 2차 개선 목표: 동적 라우팅 메타 대응 + CSR Hydrate 전환
+## 2차 개선 목표: 동적 라우팅 메타 대응 + SSR Hydrate 전환
