@@ -63,3 +63,8 @@ return escapeInject`<!DOCTYPE html>
 
 
 ## 2차 개선 목표: 동적 라우팅 메타 대응 + SSR Hydrate 전환
+현재까지는 정적인 메타데이터 기반으로 SSR을 구성하고 있으며, 클라이언트 렌더링은 여전히 createRoot() 기반의 CSR 방식으로 유지되고 있다.
+향후 개선 과제로는 동적 라우터(report/image/:reportId)에 맞춰 SSR 시점에서 메타태그를 유연하게 설정하고, 클라이언트에서도 hydrateRoot() 기반의 SSR + Hydration 구조로 전환하여, SEO와 UX 모두를 만족시키는 방향으로 점진적인 구조 개선을 진행할 계획이다.
+
+이를 위해 각 페이지별로 page.server.ts와 클라이언트 전용 파일을 작성해 SSR 구성을 분리하고, 기존 CSR 기반 렌더링은 hydrate 방식으로 변경할 예정이다.
+
