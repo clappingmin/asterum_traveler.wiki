@@ -59,6 +59,7 @@ return escapeInject`<!DOCTYPE html>
 과 같은 문제를 확인할 수 있다.
 
 1차 목표인 SEO 최적화를 위해 ```vite-plugin-ssr```을 사용했으나 빠른 수정을 위해 ```_default.client.ts```에서는 createRoot로 SPA 방식으로 SSR로 변경하지 않았다.
+
 결과적으로 현재 프로젝트는 초기 진입은 SSR처럼 동작하지만, 이후 라우팅은 CSR 방식이 적용되지 않아 SSR과 SPA의 장점을 모두 온전히 살리지 못하는 구조가 되었다.
 
 
